@@ -6,24 +6,33 @@ public class ArbolBST {
     }
 
     public void insertar(int valor) {
-        // TODO 1 (Issue #1): Actualizar raiz llamando a insertarRecursivo(raiz, valor).
         raiz = insertarRecursivo(raiz, valor);
     }
 
     private NodoBST insertarRecursivo(NodoBST actual, int valor) {
-        // TODO 1 (Issue #1): Implementar insercion en Arbol Binario de Busqueda (izquierdo < raiz < derecho).
-        // Si actual == null, retornar new NodoBST(valor). Ignorar duplicados.
+        if (actual == null) {
+            return new NodoBST(valor);
+        }
+        if (valor < actual.dato) {
+            actual.izquierdo = insertarRecursivo(actual.izquierdo, valor);
+        } else if (valor > actual.dato) {
+            actual.derecho = insertarRecursivo(actual.derecho, valor);
+        }
         return actual;
     }
 
     public void mostrarArbol() {
-        // TODO 1 (Issue #1): Recorrer el arbol en Inorden para mostrar todos sus valores ordenados.
         System.out.print("Arbol BST (Inorden):");
         inordenRecursivo(raiz);
         System.out.println();
     }
 
     private void inordenRecursivo(NodoBST actual) {
-        // TODO 1 (Issue #1): Imprimir " " + actual.dato siguiendo el orden Izquierdo -> Raiz -> Derecho.
+        if (actual == null) {
+            return;
+        }
+        inordenRecursivo(actual.izquierdo);
+        System.out.print(" " + actual.dato);
+        inordenRecursivo(actual.derecho);
     }
 }
